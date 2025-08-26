@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Verital Connection Form</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="container">
+    <h1>Verital Connection Form</h1>
+    <form id="connectionForm">
+
+      <!-- Customer Name -->
+      <div class="form-group">
+        <label for="custname">Customer Name:</label>
+        <input type="text" id="custname" name="custname" placeholder="Enter the customer name" required>
+      </div>
+
+      <!-- Customer Email -->
+      <div class="form-group">
+        <label for="email">Customer Email:</label>
+        <input type="email" id="email" name="email" placeholder="abc@gmail.com" required>
+      </div>
+
+      <!-- Mobile Number -->
+      <div class="form-group">
+        <label for="mobile">Telephone / Mobile Number:</label>
+        <input type="text" id="mobile" name="mobile" placeholder="Enter the Mobile Number" maxlength="10" required>
+      </div>
+
+      <!-- Connection Type -->
+      <div class="form-group">
+        <label for="connectiontype">Connection Type:</label>
+        <select id="connectiontype" name="conntype" required>
+          <option value="">--Select Connection--</option>
+          <option id="Pre" value="Prepaid">Prepaid</option>
+          <option id="Post" value="Postpaid">Postpaid</option>
+        </select>
+      </div>
+
+      <!-- Scheme Name -->
+      <div class="form-group">
+        <label>Scheme Name:</label>
+        <input type="radio" id="scheme1" name="scheme" value="Local" required>
+        <label for="scheme1">Local</label>
+
+        <input type="radio" id="scheme2" name="scheme" value="STD">
+        <label for="scheme2">STD</label>
+
+        <input type="radio" id="scheme3" name="scheme" value="FullTalkTime">
+        <label for="scheme3">FullTalkTime</label>
+      </div>
+
+      <!-- Connection Duration -->
+      <div class="form-group">
+        <label for="duration">Connection Duration (Months):</label>
+        <input type="number" id="duration" name="duration" min="1" max="12" value="1" required>
+      </div>
+
+      <!-- Buttons -->
+      <div class="form-buttons">
+        <input type="submit" id="submit" value="Calculate Bill">
+        <input type="reset" id="clear" value="Reset">
+      </div>
+
+      <!-- Bill Display -->
+      <div id="billResult" class="bill-result"></div>
+    </form>
+  </div>
+
+  <script>
+    const form = document.getElementById('connectionForm');
+    const mobileInput = document.getElementById('mobile');
+    const billResult = document.getElementById('billResult');
+
+    // Mobile number validation: digits only, 10 digits, start with 9/8/7
+    mobileInput.addEventListener('input', function() {
+      this.value = this.value.replace(/[^0-9]/g, '');
+    });
+
+    form.addEventListener('submit', function(e) {
+      e.preventDefault();
+
+      const mobile = mobileInput.value;
+      if (!/^[987][0-9]{9}$/.test(mobile)) {
+        alert("Mobile number must be 10 digits and start with 9, 8, or 7.");
+        return;
+      }
+
+      // Get values
+      const conntype = document.getElementById('connectiontype').value;
+      const scheme = document.querySelector('input[name="scheme"]:checked').value;
+      const duration = parseInt(document.getElementById('duration').value);
+
+      // Simple bill calculation logic (just for demo)
+      let baseAmount = 0;
+      if (scheme === "Local") baseAmount = 100;
+      if (scheme === "STD") baseAmount = 150;
+      if (scheme === "FullTalkTime") baseAmount = 200;
+
+      if (conntype === "Postpaid") baseAmount += 50; // extra charge for postpaid
+
+      const totalBill = baseAmount * duration;
+
+      // Display bill
+      billResult.textContent = `Total Bill Amount for ${duration} month(s): ₹${totalBill}`;
+      billResult.style.display = 'block';
+    });
+  </script>
+</body>
+</html>

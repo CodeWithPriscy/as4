@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CRBT Subscription</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="container">
+
+    <!-- Status Box -->
+    <div class="status-box">
+      Your Current Tune: <span id="current-tune">None</span>
+    </div>
+
+    <!-- CRBT Song List -->
+    <div class="song-list">
+
+      <div class="song-card">
+        <img src="audio/way_maker.jpeg" alt="Way Maker" class="song-img">
+        <div class="song-info">
+        <h3>Way Maker</h3>
+        <p>Artist: Osinachi Kalu</p>
+       </div>
+        <div class="song-actions">
+           <audio id="audio1" src="audio/Way_Maker.mp3"></audio>
+            <button class="play-btn" data-audio="audio1">Play Preview</button>
+            <button class="subscribe-btn">Subscribe</button>
+        </div>
+       </div>
+
+
+
+        <div class="song-card">
+            <img src="audio/Count_Your_blessings.jpg" alt="Count Your blessings" class="song-img">
+            <div class="song-info">
+              <h3>Count your blessings</h3>
+              <p>Artist: Johnson Oatman, Jr.</p>
+            </div>
+        <div class="song-actions">
+            <audio id="audio1" src="audio/count-ur-blessings.mp3"></audio>
+            <button class="play-btn" data-audio="audio1">Play Preview</button>
+            <button class="subscribe-btn">Subscribe</button>
+        </div>
+       </div>
+
+        <div class="song-card">
+            <img src="audio/victory.jpg" alt="Victory is my name" class="song-img">
+            <div class="song-info">
+              <h3>Victory_is_my_name</h3>
+              <p>Artist: Nicola Morrison</p>
+            </div>
+        <div class="song-actions">
+            <audio id="audio1" src="audio/Victory_Is_My_Name.mp3"></audio>
+            <button class="play-btn" data-audio="audio1">Play Preview</button>
+            <button class="subscribe-btn">Subscribe</button>
+        </div>
+       </div>
+
+    </div>
+  </div>
+
+  <script>
+    const subscribeButtons = document.querySelectorAll('.subscribe-btn');
+    const playButtons = document.querySelectorAll('.play-btn');
+    const currentTune = document.getElementById('current-tune');
+
+    // Subscribe / Unsubscribe toggle
+    subscribeButtons.forEach(button => {
+      button.addEventListener('click', () => {
+        const songName = button.parentElement.previousElementSibling.querySelector('h3').textContent;
+
+        if (button.textContent === 'Subscribe') {
+          button.textContent = 'Unsubscribe';
+          button.style.backgroundColor = 'crimson';
+          currentTune.textContent = songName;
+        } else {
+          button.textContent = 'Subscribe';
+          button.style.backgroundColor = 'teal';
+          currentTune.textContent = 'None';
+        }
+      });
+    });
+
+    // Play / Pause Preview
+    playButtons.forEach(button => {
+      button.addEventListener('click', () => {
+        const audioId = button.dataset.audio;
+        const audio = document.getElementById(audioId);
+
+        if (audio.paused) {
+          // Pause all other audios
+          document.querySelectorAll('audio').forEach(a => a.pause());
+          audio.play();
+          button.textContent = 'Pause Preview';
+        } else {
+          audio.pause();
+          button.textContent = 'Play Preview';
+        }
+
+        // Reset buttons when audio ends
+        audio.onended = () => {
+          button.textContent = 'Play Preview';
+        };
+      });
+    });
+  </script>
+</body>
+</html>

@@ -1,0 +1,107 @@
+*{
+    margin:0;
+    box-sizing: border-box;
+}
+
+body {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 100vh;
+  /* background: linear-gradient(135deg, #89f7fe, #66a6ff); */
+  background: url("img2\ \(2\).jpg");
+  background-repeat: no-repeat;
+  background-size: cover;
+  background-clip: content-box;
+}
+.container{
+    background: #ffffffcc;
+    display:flex;
+    flex-direction:column;
+    justify-content: center;
+    align-content: center;
+    align-items: center;
+    padding:70px;
+    width:750px;
+    font-size:25px;
+    border-radius: 50px;
+    box-shadow: 10px 10px 50px rgba(0,0,0,0.3);
+    transition: transform 0.3s;
+}
+.container:hover{
+    background: #c4cddd;
+    transform: translateY(-5px);
+}
+#header{
+    font-size:large;
+    text-align: center;
+    margin-bottom:30px;
+    text-transform: uppercase;
+}
+button{
+    cursor: pointer;
+    background: rgb(1, 196, 153);
+    font-size: 20px;
+    padding:10px;
+    border-radius: 12px;
+    width:150px;
+    margin:auto;
+    display: flex;align-content: center;justify-content: center;
+    text-transform: uppercase;
+    border: none;
+    color:white;
+}
+button:hover{
+    background: darkcyan;
+}
+input{
+    height:30px;
+    padding:20px;
+    font-size: 20px;
+    border-radius:10px;
+}
+textarea{
+    border-radius:10px;
+    padding:20px;
+    font-size: 20px;
+    resize: vertical;   /* allow vertical resizing if needed */
+    min-height: 0px; 
+}
+div{
+    padding-bottom: 20px;
+}
+hr{
+    color:red;
+}
+input:focus, select:focus, textarea:focus {
+  border-color: rgb(143, 204, 250);
+  box-shadow: 0 0 5px rgb(45, 170, 254);
+  outline: none;
+}
+@media(max-width:1053px){
+  .container{
+    padding:30px;
+    width:720px;
+    font-size:25px;
+  }
+@media(max-width:864px){
+  .container{
+    padding:20px;
+    width:700px;
+    font-size:25px;
+  }
+}
+@media(max-width:730px){
+  .container{
+    padding:50px;
+    width:500px;
+  }
+  #header{
+    font-size:medium;
+    margin-bottom:0px;
+}
+.wrapper{
+  margin-left:40px;
+}
+}
+}

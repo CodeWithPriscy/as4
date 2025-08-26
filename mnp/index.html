@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MNP Request Form</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <form>
+        <div class="container">
+            <div id="header">
+                <h1>MNP Request Form</h1>
+                <br>
+                <hr>
+            </div>
+
+            <br>
+
+            <div class="wrapper">
+            <div class="form-group">
+            <label for="name">Enter your full name : </label>
+            <input type="text" id="name" placeholder="Enter your full name">
+            </div>
+
+            <br>
+
+            <div class="form-group">
+            <label for="phone">Enter your mobile number : </label>
+            <input type="tel" id="phone" placeholder="Enter 10-digit number">
+            </div>
+
+            <br>
+
+            <div class="form-group">
+            <label>Choose the current operator: </label>
+            <select style="padding:10px;width: 180px;font-size: 20px;border-radius:10px;">
+                <option>Airtel</option>
+                <option>Jio</option>
+                <option>Vodafone</option>
+                <option>Bsnl</option>
+            </select>
+            </div>
+        
+            <br>
+
+            <div class="form-group">
+            <label>Choose a new operator: </label>
+            <select style="padding:10px; width:180px;font-size: 20px;border-radius:10px;">
+                <option>Airtel</option>
+                <option>Jio</option>
+                <option>Vodafone</option>
+                <option>Bsnl</option>
+            </select>
+            </div>
+            
+            <br>
+
+            <div class="form-group">
+            <label>Your reason for porting: </label>
+            <textarea rows="2" placeholder="Why do you want to port?"></textarea>
+            </div>
+            
+            <br>
+            <button>Submit</button>
+        </div>
+    </form>
+</body>
+</html>
+<script>
+document.querySelector('form').addEventListener('submit', function(e){
+  e.preventDefault();
+  alert("Your MNP request has been submitted successfully!");
+});
+</script>

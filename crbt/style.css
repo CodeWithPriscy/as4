@@ -1,0 +1,118 @@
+body {
+  background: linear-gradient(to right, #00c6ff, #0072ff);
+  display: flex;
+  justify-content: center;
+  padding: 50px 10px;
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+.container {
+  width: 100%;
+  max-width: 900px;
+}
+
+.status-box {
+  background: #fff;
+  color: #0072ff;
+  padding: 15px 20px;
+  border-radius: 15px;
+  font-size: 20px;
+  margin-bottom: 30px;
+  text-align: center;
+  box-shadow: 0 8px 25px rgba(0,0,0,0.2);
+}
+
+.song-list {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.song-card {
+  display: flex;
+  align-items: center;
+  background: #ffffffdd;
+  padding: 20px;
+  border-radius: 20px;
+  box-shadow: 0 8px 30px rgba(0,0,0,0.15);
+  transition: transform 0.3s, box-shadow 0.3s, background 0.3s;
+}
+
+.song-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 15px 35px rgba(0,0,0,0.25);
+  background: #f0f8ff;
+}
+
+.song-img {
+  width: 70px;
+  height: 70px;
+  border-radius: 12px;
+  margin-right: 20px;
+  object-fit: cover;
+  box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+}
+
+.song-info h3 {
+  font-size: 20px;
+  margin-bottom: 5px;
+  color: #0072ff;
+}
+
+.song-info p {
+  font-size: 16px;
+  color: #555;
+}
+
+.song-actions {
+  margin-left: auto;
+  display: flex;
+  gap: 10px;
+}
+
+.song-actions button {
+  padding: 10px 15px;
+  border: none;
+  border-radius: 12px;
+  font-size: 16px;
+  cursor: pointer;
+  color: white;
+  transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.play-btn {
+  background: #00c6ff;
+}
+
+.play-btn:hover {
+  transform: scale(1.1);
+  box-shadow: 0 5px 15px rgba(0,198,255,0.4);
+}
+
+.subscribe-btn {
+  background: #0072ff;
+}
+
+.subscribe-btn:hover {
+  transform: scale(1.1);
+  box-shadow: 0 5px 15px rgba(0,114,255,0.4);
+}
+
+/* Mobile responsiveness */
+@media (max-width: 600px) {
+  .song-card {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .song-actions {
+    width: 100%;
+    margin-top: 10px;
+    display: flex;
+    gap: 10px;
+  }
+
+  .song-actions button {
+    flex: 1;
+  }
+}
